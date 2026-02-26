@@ -1,5 +1,4 @@
 import User from "../models/User.js";
-import nodemailer from "nodemailer";
 
 // ================= REGISTER =================
 export const registerUser = async (req, res) => {
@@ -93,6 +92,7 @@ export const deleteUser = async (req, res) => {
 
 // ================= BOOK FREE CLASS + EMAIL =================
 // ================= BOOK FREE CLASS + EMAIL =================
+// ================= BOOK FREE CLASS =================
 export const bookClass = async (req,res)=>{
 try{
 
@@ -100,38 +100,13 @@ const {name,email,gender,mobile,exercise,date,time} = req.body;
 
 console.log("Booking Received:", req.body);
 
-// ⭐ EMAIL TRANSPORTER
-const transporter = nodemailer.createTransport({
-  service:"gmail",
-  auth:{
-      user:process.env.EMAIL_USER,
-  pass:process.env.EMAIL_PASS
-  }
+// 👉 Just respond success (no email sending)
+res.json({
+message:"Booking received successfully 💪"
 });
-
-// ⭐ SEND EMAIL
-await transporter.sendMail({
-  from:"Iron Paradise <ahmadhammadkhan21112005@gmail.com>",
-  to:"ahmadhammadkhan21112005@gmail.com",
-  subject:"🔥 New Free Class Booking - Iron Paradise",
-  html:`
-    <h2>New Booking Received 💪</h2>
-    <p><b>Name:</b> ${name}</p>
-    <p><b>Email:</b> ${email}</p>
-    <p><b>Gender:</b> ${gender}</p>
-    <p><b>Mobile:</b> ${mobile}</p>
-    <p><b>Exercise:</b> ${exercise}</p>
-    <p><b>Date:</b> ${date}</p>
-    <p><b>Time:</b> ${time}</p>
-  `
-});
-
-console.log("Email Sent Successfully ✅");
-
-res.json({ message:"Booking received successfully 💪" });
 
 }catch(err){
-console.log("EMAIL ERROR:",err);
+console.log(err);
 res.status(500).json({message:"Booking Failed"});
 }
 };
